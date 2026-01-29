@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Avril's Page</title>
+<link rel="icon" href="baret.jpg" type="image/x-icon">
+
+<style>
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: pink;
+    min-height: 300px;
+    text-align: center;
+}
+
+.sidebar {
+    width: 30%;
+    background: orange;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: purple;
+    cursor: pointer;
+}
+
+.sidebar ul li a:hover {
+    background: magenta;
+}
+
+/* ===== NAVIGATION ===== */
+ul.nav {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: magenta;
+}
+
+ul.nav li {
+    position: relative;
+}
+
+ul.nav li a {
+    display: block;
+    padding: 14px 16px;
+    color: pink;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: yellow;
+    color: black;
+}
+
+/* ===== ABOUT DROPDOWN ===== */
+.about-box {
+    display: none;
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 180px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    z-index: 999;
+}
+
+.about-box a {
+    display: block;
+    padding: 14px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+}
+
+.about-box a:hover {
+    background: black;
+    color: white;
+}
+
+/* ===== HEADER & FOOTER ===== */
+header {
+    background: blue;
+    padding: 5px;
+    text-align: center;
+    color: #F5F1E8;
+}
+
+footer {
+    background: magenta;
+    padding: 5px;
+    text-align: center;
+    color: #F5F1E8;
+}
+
+.name {
+    color: darkmagenta;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-size:18px;">Santo Domingo Integrated High School</h3>
+</header>
+
+<!-- ===== NAVIGATION ===== -->
+<ul class="nav">
+    <li><a onclick="loadPage('home')">Home</a></li>
+    <li><a onclick="loadPage('q1')">First Quarter</a></li>
+    <li><a onclick="loadPage('q2')">Second Quarter</a></li>
+
+    <!-- ABOUT DROPDOWN -->
+    <li>
+        <a onclick="toggleAbout()">About</a>
+        <div id="aboutMenu" class="about-box">
+            <a onclick="loadAbout('Avril','https://www.facebook.com/avril.jane.baret.2024')">Avril</a>
+            <a onclick="loadAbout('Arn','#')">Arn</a>
+            <a onclick="loadAbout('Mariel','#')">Mariel</a>
+            <a onclick="loadAbout('Zion','#')">Zion</a>
+            <a onclick="loadAbout('Andrei','#')">Andrei</a>
+        </div>
+    </li>
+</ul>
+
+<section>
+<div class="container">
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar">
+    <ul>
+        <li><a onclick="loadSidebar('content')">Content</a></li>
+        <li><a onclick="loadSidebar('objectives')">Objectives</a></li>
+        <li><a onclick="loadSidebar('legal')">Legal Basis</a></li>
+        <li><a onclick="loadSidebar('references')">References</a></li>
+    </ul>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<article id="content">
+    
+    <h1> Welcome SDIHS! </h1>
+    <p>Batang Santo likas na mabait, matalino, at aktibo! School for talented students. /p>
+</article>
+
+</div>
+</section>
+
+<footer>
+    <p> © Fourth Year Students Batch 2025 - 2026</p>
+</footer>
+
+<script>
+/* ===== ABOUT DROPDOWN CLICK ===== */
+function toggleAbout() {
+    const menu = document.getElementById("aboutMenu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+/* ===== LOAD ABOUT PERSON WITH OPTIONAL FB LINK ===== */
+function loadAbout(name, fbLink) {
+    document.getElementById("aboutMenu").style.display = "none";
+    let content = `<h1>${name}</h1>`;
+    if(fbLink && fbLink !== '#'){
+        content += `<p>Facebook: <a href="${fbLink}" target="_blank">${fbLink}</a></p>`;
+    } else {
+        content += `<p>About information goes here.</p>`;
+    }
+    document.getElementById("content").innerHTML = content;
+}
+
+/* ===== TOP MENU PAGES ===== */
+function loadPage(page) {
+    const c = document.getElementById("content");
+
+    if (page === "home") {
+        c.innerHTML = `
+        
+<h1>Activity 5 - Mission, Vision, and Core Values</h1>
+
+<hr>
+
+<div id="mission">
+<hr><h1 style="font-family:freestyle script">Mission</h1>
+<p>- To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where: </p>
+<p>Students learn in a child-friendly, gender-sensitive, safe, and motivating enviroment.</p>
+<p>Teachers facilitate learning and contantly nurture every learner.</p>
+<p>Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning Family, community, and other stakeholders are actively engaged and share responsibilty for developing life-long learners.</p>
+
+<div id="vision">
+<hr><h1 style="font-family:freestyle script">Vision</h1>
+<p>-We dream of Filipinos who passionately love their country and whose values and competencies enable theme to realize their full potential and contribute meaningfully to building the nation.</p> 
+<p>As a learner-centered public institution, the Department of Education continuosly improves itself to better serve its stakeholders.</p>
+
+
+<hr>
+<div id="core-values">
+<h1>Core Values</h1> <p>MAKA-Diyos<br>MAKA-Kalikasan<br>MAKA-Katao<br>MAKA-Bansa</p>
+</div>`;
+    }
+    else if (page === "q1") {
+        c.innerHTML = `<h1>First Grading Period</h1>
+
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/abril.html">[School Profile]</a><br><br>
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/digi.html">[Digital Arts]</a><br><br>
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/baret.html">[Performance Task 1]</a><br><br>
+
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/pt2.html">[Performance Task 2]</a><br><br>
+
+
+</a><br><br>
+`;
+    }
+    else if (page === "q2") {
+        c.innerHTML = `<h1>Second Grading Period</h1>
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/Q2-A1.html">[Image Maps]</a><br><br>
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/document1.html">[E - Portfolio]</a><br><br>
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/earthquake.html">[List]</a><br><br>
+
+<a href="http://127.0.0.1:10757/main/0/storage/emulated/0/avril/table.html">[Table]</a><br><br>
+
+`;
+    }
+}
+
+/* ===== SIDEBAR ===== */
+function loadSidebar(section) {
+    const c = document.getElementById("content");
+
+    if (section === "content") {
+        c.innerHTML = `
+        <h2>H.T.M.L</h2>
+        <p>"Hosted Texts for Mobile Learning" is a program designed to help SDIHS students conveniently review their ICT lessons through a digital platform accessible on mobile devices. It aims to improve learners’ proficiency by providing organized, updated, and easy-to-understand Grade 10 ICT topics all in one place. This initiative also ensures that important concepts and resources are more visible and accessible to every student, making ICT learning more engaging, modern, and effective. Lastly, it has games or quiz bees.</p>
+        `;
+    }
+
+    else if (section === "objectives") {
+        c.innerHTML = `
+        <h2>Objectives</h2>
+        <p>
+        1. To enhance students understanding of Grade 10 ICT concepts by providing organized, updated, and easy-to-understand learning materials accessible on mobile devices.<br><br>
+        2. To improve accessibility and convenience in reviewing ICT lessons by offering a mobile friendly platform where students can easily find important topics and resources.<br><br>
+        3. To increase student engagement and retention through interactive features such as games and quiz bees that make ICT learning more enjoyable and effective.
+        </p>`;
+    }
+
+    else if (section === "legal") {
+        c.innerHTML = `
+        <h2>Legal Basis</h2>
+        <p>
+        1. Republic Act 10533  Enhanced Basic Education Act of 2013<br>
+        Supports modern and flexible learning tools, including digital and mobile learning for students.<br><br>
+        2. Republic Act 12028  ARAL Program Act<br>
+        Ensures free access to DepEd online platforms and encourages digital learning materials.<br><br>
+        3. Republic Act 10173  Data Privacy Act of 2012<br>
+        Protects student information used within mobile or online learning platforms.
+        </p>`;
+    }
+
+    else if (section === "references") {
+        c.innerHTML = `
+        <h2>References</h2>
+        <p>
+        ARTICLE 1<br>
+        H.T.M.L or Hosted Texts for Mobile Learning is a new program in SDIHS that helps students review their ICT lessons easily using their phones. It gathers all Grade 10 ICT topics in one organized and updated digital space so learners can study anytime and anywhere. The platform also includes quizzes and mini-games that make learning more fun and interactive. Through this program, SDIHS aims to modernize ICT education and help students improve their digital skills in a convenient and engaging way.<br><br>
+
+        ARTICLE 2<br>
+        H.T.M.L enhances student engagement by bringing ICT lessons directly to their mobile devices, making learning more familiar and interesting. The lessons are divided into clear sections with simple explanations and visuals, helping students understand difficult topics better. It also offers games and quiz bees that add excitement and encourage students to review more often. By using a platform students enjoy, H.T.M.L turns ICT learning into a more enjoyable and motivating experience.<br><br>
+
+        ARTICLE 3<br>
+        H.T.M.L improves accessibility by placing all important Grade 10 ICT lessons in one easy-to-use digital platform. Students no longer need to rely on scattered notes or outdated materials because everything they need is available on their phones. The program also includes quizzes and mini-games that help learners check their understanding while making studying more enjoyable. With this, SDIHS ensures that every student can learn ICT more confidently, conveniently, and effectively.
+        </p>`;
+    }
+}
+</script>
+
+</body>
+</html>
